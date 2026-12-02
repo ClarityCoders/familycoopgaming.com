@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Co-op Gaming | Free Game of the Week, played by a real family</title>
+<meta name="description" content="A dad, three daughters and sometimes Mom play the free Epic Games Store game every week and tell you if it's worth grabbing, and if it's good to play with your kids.">
+<link rel="canonical" href="https://familycoopgaming.com/">
+<meta name="theme-color" content="#100d1f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Family Co-op Gaming">
+<meta property="og:title" content="Family Co-op Gaming | Free Game of the Week, played by a real family">
+<meta property="og:description" content="We play the free Epic game every week and tell you if it's worth grabbing, and if it's good to play with your kids.">
+<meta property="og:url" content="https://familycoopgaming.com/">
+<meta property="og:image" content="https://familycoopgaming.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Family Co-op Gaming: Free Game of the Week, played by a real family">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Family Co-op Gaming","url":"https://familycoopgaming.com/","logo":"https://familycoopgaming.com/apple-touch-icon.png","sameAs":["https://www.youtube.com/@FamilyCoopGaming"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #100d1f; --panel: #1b1733; --panel-2: #251f45; --line: #3a3366;
+    --ink: #f4f1ff; --muted: #aaa3cc;
+    --pink: #ff4f9a; --cyan: #33e0ff; --yellow: #ffd23f; --green: #5cf28a; --purple: #a57bff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); font: 17px/1.6 Rubik, system-ui, sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(165, 123, 255, .28), transparent 60%),
+      radial-gradient(700px 400px at -10% 30%, rgba(255, 79, 154, .14), transparent 60%),
+      var(--bg);
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .display { font-family: Bungee, Rubik, sans-serif; font-weight: 400; letter-spacing: .01em; }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(16, 13, 31, .82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 28px; height: 70px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .players { display: flex; gap: 5px; }
+  .players i { width: 11px; height: 11px; border-radius: 50%; display: block; box-shadow: 0 0 10px currentColor; background: currentColor; }
+  .logo b { font-family: Bungee, sans-serif; font-weight: 400; font-size: 19px; line-height: 1; }
+  .logo b span { color: var(--cyan); }
+  nav { display: flex; gap: 22px; margin-left: auto; font-weight: 500; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 15px; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-pink { background: var(--pink); color: #fff; box-shadow: 0 6px 24px rgba(255, 79, 154, .4); }
+  .btn-ghost { border: 2px solid var(--cyan); color: var(--cyan); }
+  .btn-sm { padding: 9px 16px; font-size: 14px; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 72px 24px 64px; }
+  .tag { display: inline-flex; align-items: center; gap: 10px; background: var(--yellow); color: #1a1400; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 7px 14px; border-radius: 6px; }
+  .tag em { font-style: normal; background: #1a1400; color: var(--yellow); padding: 2px 8px; border-radius: 4px; }
+  .hero h1 { font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(40px, 5.6vw, 70px); line-height: 1.02; margin: 22px 0 12px; text-shadow: 0 0 28px rgba(255, 79, 154, .55); }
+  .price { color: var(--muted); font-size: 18px; margin: 0 0 26px; }
+  .price strong { color: var(--green); }
+  .countdown { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 10px; }
+  .cd-label { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 8px; display: block; }
+  .unit { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 0 8px; width: 84px; text-align: center; }
+  .unit b { display: block; font-family: Bungee, sans-serif; font-weight: 400; font-size: 36px; line-height: 1; color: var(--cyan); text-shadow: 0 0 16px rgba(51, 224, 255, .6); }
+  .unit small { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+  .dates { color: var(--muted); font-size: 14px; margin: 14px 0 28px; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .art { position: relative; }
+  .art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; display: block; transform: rotate(1.5deg); box-shadow: 0 0 0 3px var(--cyan), 0 0 60px rgba(51, 224, 255, .35), 0 30px 60px rgba(0, 0, 0, .5); background: var(--panel); }
+  .sticker { position: absolute; left: -18px; bottom: -22px; transform: rotate(-6deg); background: var(--pink); color: #fff; font-family: Bungee, sans-serif; font-size: 15px; padding: 12px 16px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); line-height: 1.25; }
+  .about { color: var(--muted); max-width: 54ch; margin: 0 0 28px; }
+
+  /* sections */
+  section.block { padding: 64px 0; border-top: 1px solid var(--line); }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); margin: 0 0 8px; }
+  h2 { font-family: Bungee, sans-serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; margin: 0 0 12px; }
+  .lede { color: var(--muted); max-width: 60ch; margin: 0 0 36px; }
+
+  .verdict { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .v-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; position: relative; overflow: hidden; }
+  .v-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--c); box-shadow: 0 0 18px var(--c); }
+  .v-card .icon { font-size: 30px; }
+  .v-card h3 { font-size: 18px; margin: 12px 0 6px; }
+  .v-card p { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .v-card .pending { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+
+  .now-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .now-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .now-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .now-card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .now-card h3 { margin: 0; font-size: 20px; }
+  .now-card .meta { color: var(--muted); font-size: 14px; }
+  .now-card .ends { color: var(--yellow); font-weight: 700; font-size: 15px; margin-top: auto; padding-top: 10px; }
+
+  .schedule { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .day { background: linear-gradient(160deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+  .day .d { font-family: Bungee, sans-serif; font-size: 30px; color: var(--c); text-shadow: 0 0 18px var(--c); }
+  .day h3 { margin: 8px 0 6px; font-size: 19px; }
+  .day p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .crew { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .member { display: flex; align-items: flex-start; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+  .member i { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--c); box-shadow: 0 0 16px var(--c); display: grid; place-items: center; font-style: normal; font-family: Bungee, sans-serif; color: #100d1f; font-size: 15px; }
+  .member span { font-weight: 700; }
+  .member em { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c); margin-left: 6px; }
+  .member small { display: block; color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.45; margin-top: 3px; }
+  .note { color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 48px; }
+    .verdict { grid-template-columns: 1fr 1fr; }
+    .schedule { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .verdict { grid-template-columns: 1fr; }
+    .unit { width: 68px; } .unit b { font-size: 28px; }
+    .bar .btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <span class="players" aria-hidden="true"><i style="color:var(--cyan)"></i><i style="color:var(--pink)"></i><i style="color:var(--yellow)"></i><i style="color:var(--green)"></i><i style="color:var(--purple)"></i></span>
+      <b>Family <span>Co-op</span> Gaming</b>
+    </a>
+    <nav>
+      <a href="#free">Free Game</a><a href="#verdict">Family Verdict</a><a href="#schedule">Schedule</a><a href="#crew">The Crew</a>
+    </nav>
+    <a class="btn btn-pink btn-sm" href="https://www.youtube.com/@FamilyCoopGaming?sub_confirmation=1">&#9654; Subscribe</a>
+  </div>
+</header>
+
+<main>
+  <section id="free" class="wrap hero" data-fcg-scope="featured">
+    <div>
+      <span class="tag">Free Game of the Week <em data-fcg="status">Free Thursday</em></span>
+      <h1 data-fcg="title">Loading...</h1>
+      <p class="price"><span data-fcg="price">Normally $0</span> &middot; <strong>FREE</strong> on the Epic Games Store</p>
+      <span class="cd-label" data-fcg="cd-label">Free in</span>
+      <div class="countdown" aria-live="off">
+        <div class="unit"><b data-fcg="cd-d">0</b><small>days</small></div>
+        <div class="unit"><b data-fcg="cd-h">00</b><small>hrs</small></div>
+        <div class="unit"><b data-fcg="cd-m">00</b><small>min</small></div>
+        <div class="unit"><b data-fcg="cd-s">00</b><small>sec</small></div>
+      </div>
+      <p class="dates">Free from <span data-fcg="starts"></span> until <span data-fcg="ends"></span></p>
+      <p class="about" data-fcg="about"></p>
+      <div class="actions">
+        <a class="btn btn-pink" data-fcg="link" href="#" target="_blank" rel="noopener">See it on Epic</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@FamilyCoopGaming?sub_confirmation=1">Get the video Monday</a>
+      </div>
+    </div>
+    <div class="art">
+      <img data-fcg="image" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+      <div class="sticker">We play it this weekend.<br>Verdict drops Monday!</div>
+    </div>
+  </section>
+
+  <section id="verdict" class="block">
+    <div class="wrap">
+      <p class="kicker">The Family Verdict</p>
+      <h2>Is it actually good to play with your kids?</h2>
+      <p class="lede">Every free game gets four honest answers from a real family: one dad, three daughters, and Mom when we can talk her into it.</p>
+      <div class="verdict">
+        <div class="v-card" style="--c:var(--cyan)"><div class="icon">&#129309;</div><h3>Can we play together?</h3><p>Real co-op, split-screen, or pass-the-controller?</p><span class="pending">Verdict Monday</span></div>
+        <div class="v-card" style="--c:var(--green)"><div class="icon">&#129528;</div><h3>Is it kid-friendly?</h3><p>Anything scary, gross, or chatting with strangers?</p><span class="pending">Verdict Monday</span></div>
+        <div class="v-card" style="--c:var(--yellow)"><div class="icon">&#9749;</div><h3>Will grown-ups like it?</h3><p>Or is it a "you go play, sweetie" game?</p><span class="pending">Verdict Monday</span></div>
+        <div class="v-card" style="--c:var(--pink)"><div class="icon">&#11015;&#65039;</div><h3>Worth the download?</h3><p>The final call from the whole crew.</p><span class="pending">Verdict Monday</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" data-fcg-section="now">
+    <div class="wrap">
+      <p class="kicker">Still free right now</p>
+      <h2>Grab it before it's gone</h2>
+      <p class="lede">Free Epic games are yours to keep once you claim them, even after the week ends.</p>
+      <div class="now-grid" data-fcg-list="now"></div>
+    </div>
+  </section>
+
+  <section id="schedule" class="block">
+    <div class="wrap">
+      <p class="kicker">Every week</p>
+      <h2>When to tune in</h2>
+      <p class="lede">New videos on YouTube every week, plus the funniest moments every day.</p>
+      <div class="schedule">
+        <div class="day" style="--c:var(--cyan)"><div class="d">MON</div><h3>Free Game of the Week</h3><p>We play the free Epic game so you know if it's worth grabbing.</p></div>
+        <div class="day" style="--c:var(--yellow)"><div class="d">THU</div><h3>Build Day</h3><p>Bridges, contraptions and engineering disasters.</p></div>
+        <div class="day" style="--c:var(--pink)"><div class="d">DAILY</div><h3>Shorts</h3><p>The best fails, wins and giggles from each session.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="crew" class="block">
+    <div class="wrap">
+      <p class="kicker">The Crew</p>
+      <h2>Five players. One controller fight.</h2>
+      <div class="crew">
+        <div class="member" style="--c:var(--cyan)"><i>P1</i><span>Dad <em>Tech Wizard</em><small>Director of Technology and former programmer. Reads the patch notes for fun.</small></span></div>
+        <div class="member" style="--c:var(--pink)"><i>P2</i><span>The Oldest <em>Shotcaller</em><small>Our social butterfly. Narrates every move and befriends every NPC.</small></span></div>
+        <div class="member" style="--c:var(--yellow)"><i>P3</i><span>The Middle <em>Silent Tank</em><small>Strong and silent. Says nothing, carries the team.</small></span></div>
+        <div class="member" style="--c:var(--green)"><i>P4</i><span>The Youngest <em>Wildcard</em><small>Pure chaos. Presses every button. Twice.</small></span></div>
+        <div class="member" style="--c:var(--purple)"><i>P5</i><span>Mom <em>The Referee</em><small>3rd grade teacher. Drops in to keep the peace (and quietly win).</small></span></div>
+      </div>
+      <p class="note">We're voice-only: the kids are heard, not seen. Family-friendly, every video.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Family Co-op Gaming &middot; <a href="https://www.youtube.com/@FamilyCoopGaming">YouTube</a></span>
+    <span>Free game info updated <span data-fcg="updated">recently</span>. Not affiliated with Epic Games. Game art &copy; its publishers.</span>
+  </div>
+</footer>
+
+<template id="fcg-now-card">
+  <article class="now-card">
+    <img data-fcg="image" alt="" loading="lazy">
+    <div class="body">
+      <h3 data-fcg="title"></h3>
+      <span class="meta"><span data-fcg="price"></span> &middot; free until <span data-fcg="ends"></span></span>
+      <span class="ends"><span data-fcg="cd-label"></span> <span data-fcg="cd-text"></span></span>
+      <a class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:12px" data-fcg="link" href="#" target="_blank" rel="noopener">Claim on Epic</a>
+    </div>
+  </article>
+</template>
+
+<script src="data/games.js"></script>
+<script src="shared/app.js"></script>
+</body>
+</html>

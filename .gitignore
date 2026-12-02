@@ -1,0 +1,13 @@
+# This repo is PUBLIC (it deploys familycoopgaming.com through GitHub Pages).
+# Allowlist: everything is ignored unless it is listed below. Never add videos/, brand/sfx/,
+# Free Game Notes/, .env or .claude/ - footage, voices and private notes stay on this PC.
+/*
+!/.gitignore
+!/.github/
+!/site/
+!/tools/
+/tools/*
+!/tools/FreeGameOfTheWeek.ps1
+
+# Rebuilt fresh by the deploy workflow on every run.
+/site/data/games.js

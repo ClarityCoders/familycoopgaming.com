@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://familycoopgaming.com/sitemap.xml

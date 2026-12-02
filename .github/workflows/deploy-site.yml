@@ -1,0 +1,43 @@
+# Publishes site/ to familycoopgaming.com (GitHub Pages).
+# Runs on every push to main, once a day just after Epic's free-game swap (11 AM Eastern),
+# and on demand from the Actions tab. Each run refreshes the free-game data first.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "20 16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # If Epic can't be reached the script exits 1, the run stops, and the last good site stays live.
+      - name: Refresh the free-game data
+        shell: pwsh
+        run: ./tools/FreeGameOfTheWeek.ps1 -NoNotes
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
