@@ -29,6 +29,21 @@ function ConvertTo-LocalTime([string]$iso) {
     [DateTimeOffset]::Parse($iso, [Globalization.CultureInfo]::InvariantCulture).LocalDateTime
 }
 
+# Epic sends ISO dates ("2026-12-03T16:00:00.000Z"). Windows PowerShell 5.1 keeps them as text, but
+# PowerShell 7 (the Linux deploy runner) turns them into [datetime], which [string] prints as
+# "12/03/2026 16:00:00" with no time zone. Always hand on ISO UTC text so the site's countdown is right.
+function ConvertTo-IsoUtc($v) {
+    $fmt = "yyyy-MM-dd'T'HH:mm:ss.fff'Z'"
+    $inv = [Globalization.CultureInfo]::InvariantCulture
+    if ($v -is [DateTimeOffset]) { return $v.UtcDateTime.ToString($fmt, $inv) }
+    if ($v -is [datetime]) {
+        if ($v.Kind -eq [DateTimeKind]::Local) { $v = $v.ToUniversalTime() }
+        elseif ($v.Kind -eq [DateTimeKind]::Unspecified) { $v = [datetime]::SpecifyKind($v, [DateTimeKind]::Utc) }
+        return $v.ToString($fmt, $inv)
+    }
+    [string]$v
+}
+
 function Format-When([datetime]$d) { $d.ToString('ddd MMM d \a\t h:mm tt', $us) }
 
 function Format-TimeLeft([datetime]$end) {
@@ -57,9 +72,10 @@ function Get-FreeWindows($offerGroups) {
     foreach ($g in @($offerGroups)) {
         foreach ($o in @($g.promotionalOffers)) {
             if ($o -and $o.discountSetting.discountPercentage -eq 0) {
+                $s = ConvertTo-IsoUtc $o.startDate; $t = ConvertTo-IsoUtc $o.endDate
                 [pscustomobject]@{
-                    Start = ConvertTo-LocalTime $o.startDate; End = ConvertTo-LocalTime $o.endDate
-                    StartUtc = [string]$o.startDate; EndUtc = [string]$o.endDate
+                    Start = ConvertTo-LocalTime $s; End = ConvertTo-LocalTime $t
+                    StartUtc = $s; EndUtc = $t
                 }
             }
         }

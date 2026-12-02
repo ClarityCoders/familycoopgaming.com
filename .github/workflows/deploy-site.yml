@@ -20,11 +20,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -33,11 +30,33 @@ jobs:
         shell: pwsh
         run: ./tools/FreeGameOfTheWeek.ps1 -NoNotes
 
+      # Dates must be ISO UTC or every visitor's countdown is off by their time zone.
+      - name: Check the free-game dates
+        shell: bash
+        run: |
+          if grep -E -q '"(startUtc|endUtc)":"[0-9]{4}-[0-9]{2}-[0-9]{2}T[^"]*Z"' site/data/games.js \
+             && ! grep -E -q '"(startUtc|endUtc)":"[0-9]{1,2}/' site/data/games.js; then
+            echo "dates OK"
+          elif grep -q '"freeNow":\[\],"comingNext":\[\]' site/data/games.js; then
+            echo "no giveaways listed right now"
+          else
+            echo "::error::games.js dates are not ISO UTC"; head -c 600 site/data/games.js; exit 1
+          fi
+
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
+  # A separate job, as in GitHub's own template: deploying in the same job as the upload
+  # sometimes looks for the artifact before it's listed ("No artifacts named github-pages").
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
